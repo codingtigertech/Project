@@ -1,6 +1,7 @@
 import LightLogo from "/logo_light.svg";
 import DarkLogo from "/logo_dark.svg";
 import { Moon, MoveRight } from "lucide-react";
+import { navLinks } from "@/constant/data";
 
 const App = () => {
   return (
@@ -20,15 +21,15 @@ const App = () => {
         </div>
 
         <nav className="flex items-center gap-5 lg:gap-7 text-text-tertiary lg:text-lg font-medium">
-          <a
-            href="#"
-            className="hover:text-white transition-all ease-in-out duration-300"
-          >
-            Home
-          </a>
-          <a href="#">About</a>
-          <a href="#">Contact</a>
-          <a href="#">Projects</a>
+          {navLinks.map(({ id, title, target }) => (
+            <a
+              key={id}
+              href={target}
+              className="text-white transition-all ease-in-out duration-300"
+            >
+              {title}
+            </a>
+          ))}
         </nav>
 
         <div className="flex items-center gap-5">
