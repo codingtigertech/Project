@@ -1,54 +1,69 @@
+import { Moon, MoveRight, Sun } from "lucide-react";
 import LightLogo from "/logo_light.svg";
 import DarkLogo from "/logo_dark.svg";
-import { Moon, MoveRight, Sun } from "lucide-react";
 import { navLinks } from "@/constant/data";
 import { toggleTheme } from "@/constant/functions";
+import { useState } from "react";
 
 const Navbar = () => {
+  const [activeLink, setActiveLink] = useState(window.location.hash || "#");
+
   return (
     <header className="flex items-center justify-between">
       <div className="w-60 h-20">
         <img
           src={LightLogo}
-          alt="light logo"
-          className="block dark:hidden w-full h-full object-cover"
+          alt="Codex logo light"
+          className="w-full h-full object-contain block dark:hidden"
+          loading="lazy"
         />
         <img
           src={DarkLogo}
-          alt="Dark logo"
-          className="hidden dark:block w-full h-full object-cover"
+          alt="Codex logo dark"
+          className="w-full h-full object-contain hidden dark:block"
+          loading="lazy"
         />
       </div>
 
-      <nav className="flex items-center gap-5 lg:gap-7 text-text-tertiary dark:text-text-primary lg:text-lg font-medium">
+      <nav className="font-medium flex items-center gap-5 lg:gap-8 lg:text-lg max-lg:hidden">
         {navLinks.map(({ id, title, target }) => (
           <a
             key={id}
             href={target}
-            className="hover:text-blue-500 transition-all ease-in-out duration-300"
+            className="relative group"
+            onClick={() => setActiveLink(target)}
           >
-            {title}
+            <span
+              className={
+                activeLink === target ? "text-accent dark:text-accent-glow" : ""
+              }
+            >
+              {title}
+            </span>
+
+            <span className="absolute left-0 -bottom-1.5 h-0.5 w-full bg-linear-to-r from-primary-dark to-primary-light scale-x-0 group-hover:scale-x-100 origin-left transition-all ease-in-out duration-500"></span>
           </a>
         ))}
       </nav>
 
       <div className="flex items-center gap-5">
         <span
-          className="p-2 border border-text-tertiary rounded-full cursor-pointer"
+          className="p-2 rounded-full cursor-pointer border border-text-tertiary hover:rotate-180 transition-all ease-in-out duration-500"
           onClick={toggleTheme}
         >
-          <Moon className="text-black hover:rotate-180 transition-all ease-in-out duration-500 dark:hidden" />
-
-          <Sun className="text-white hover:rotate-180 transition-all ease-in-out duration-500 hidden dark:block" />
+          <Moon className="text-black dark:hidden" />
+          <Sun className="text-white hidden dark:block" />
         </span>
 
-        <button
-          className="px-6 py-3 mx24 rounded-full flex items-center gap-3 text-text-primary hover:text-bg-primary hover:dark:text-accent dark:text-text-primary 
-        bg-primary border border-transparent hover:bg-transparent hover:border-primary hover:scale-105 transition-all ease-in-out duration-300 cursor-pointer"
+        <a
+          href="#contact"
+          className="px-8 py-4 rounded-full flex items-center gap-3 bg-primary text-text-primary hover:text-bg-primary 
+          dark:hover:text-text-primary
+           border border-transparent hover:border-primary hover:bg-transparent hover:scale-105 transition-all ease-in-out duration-300 cursor-pointer max-lg:hidden"
         >
           <span>Connect</span>
           <MoveRight />
-        </button>
+        </a>
       </div>
     </header>
   );
