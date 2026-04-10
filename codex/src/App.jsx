@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { checkTheme } from "@/constant/functions";
 import Navbar from "@/components/Navbar";
 import Hero from "@/tabs/Hero";
+import Banner from "@/tabs/Banner";
+import Clients from "@/tabs/Clients";
 
 const App = () => {
   useEffect(() => {
@@ -14,7 +16,9 @@ const App = () => {
       dark:text-text-primary"
     >
       <Navbar />
-      <Hero/>
+      <Hero />
+      <Banner />
+      <Clients />
     </main>
   );
 };
