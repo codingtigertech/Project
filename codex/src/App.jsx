@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/tabs/Hero";
 import Banner from "@/tabs/Banner";
 import Clients from "@/tabs/Clients";
+import Services from "@/tabs/Services";
 
 const App = () => {
   useEffect(() => {
@@ -19,6 +20,7 @@ const App = () => {
       <Hero />
       <Banner />
       <Clients />
+      <Services />
     </main>
   );
 };

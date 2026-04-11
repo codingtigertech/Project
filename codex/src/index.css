@@ -86,3 +86,43 @@
   );
   border-radius: 100px;
 }
+
+.card {
+  position: relative;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  filter: blur(2px);
+  background: radial-gradient(
+    200px circle at var(--x) var(--y),
+    var(--color-primary) 0%,
+    var(--color-primary-light) 50%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity ease-in-out 300ms;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+html:not(.dark) .card::before {
+  background: radial-gradient(
+    200px circle at var(--x) var(--y),
+    var(--color-primary-dark) 0%,
+    var(--color-primary) 50%,
+    transparent 100%
+  );
+}
