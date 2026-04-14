@@ -1,5 +1,5 @@
 import ServiceCard from "@/components/ServiceCard";
-import { content } from "@/constant/data";
+import { content, services } from "@/constant/data";
 
 const Services = () => {
   return (
@@ -10,8 +10,15 @@ const Services = () => {
 
       <p className="max-w-lg text-center lg:text-lg">{content.services.para}</p>
 
-      <div>
-        <ServiceCard />
+      <div className="columns-1 lg:columns-2 space-y-5 lg:space-x-5">
+        {services.map(({ id, icon, title, description }) => (
+          <ServiceCard
+            key={id}
+            title={title}
+            description={description}
+            Icon={icon}
+          />
+        ))}
       </div>
     </section>
   );

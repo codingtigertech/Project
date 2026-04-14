@@ -5,6 +5,8 @@ import Hero from "@/tabs/Hero";
 import Banner from "@/tabs/Banner";
 import Clients from "@/tabs/Clients";
 import Services from "@/tabs/Services";
+import Work from "@/tabs/Work";
+import Team from "@/tabs/Team";
 
 const App = () => {
   useEffect(() => {
@@ -21,6 +23,8 @@ const App = () => {
       <Banner />
       <Clients />
       <Services />
+      <Work />
+      <Team />
     </main>
   );
 };

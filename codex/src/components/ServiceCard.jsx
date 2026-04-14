@@ -1,7 +1,6 @@
 import { useRef } from "react";
-import { Megaphone } from "lucide-react";
 
-const ServiceCard = () => {
+const ServiceCard = ({ title, Icon, description }) => {
   const cardRef = useRef(null);
 
   const handleMouseMove = (e) => {
@@ -25,19 +24,16 @@ const ServiceCard = () => {
         className="p-3 border border-border 
       dark:border-text-primary max-h-max rounded-full"
       >
-        <Megaphone className="w-6 h-6" />
+        <Icon className="w-6 h-6" />
       </span>
 
       <div>
-        <h2 className="font-medium max-lg:mb-2">Advertizement</h2>
+        <h2 className="font-medium max-lg:mb-2">{title}</h2>
         <h3
           className="max-lg:text-sm text-justify 
         lg:line-clamp-3"
         >
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit quae
-          perspiciatis, dolores dicta, tenetur totam deleniti, provident sunt
-          magni temporibus quod quisquam nulla iusto quis at illo ipsa facere!
-          Expedita.
+          {description}
         </h3>
       </div>
     </div>

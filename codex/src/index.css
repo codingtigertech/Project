@@ -126,3 +126,14 @@ html:not(.dark) .card::before {
     transparent 100%
   );
 }
+
+/* Custom CSS Example*/
+@layer utilities {
+  .my-heading {
+    @apply text-3xl lg:text-4xl font-medium;
+  }
+
+  .my-para {
+    @apply text-lg bg-red-500;
+  }
+}
