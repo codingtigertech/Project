@@ -129,11 +129,7 @@ html:not(.dark) .card::before {
 
 /* Custom CSS Example*/
 @layer utilities {
-  .my-heading {
-    @apply text-3xl lg:text-4xl font-medium;
-  }
-
-  .my-para {
-    @apply text-lg bg-red-500;
+  .input-field {
+    @apply border border-border py-4 px-6 w-full dark:border-text-primary rounded-sm outline-none mt-3;
   }
 }
