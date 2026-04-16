@@ -8,6 +8,7 @@ import Services from "@/tabs/Services";
 import Work from "@/tabs/Work";
 import Team from "@/tabs/Team";
 import Contact from "@/tabs/Contact";
+import Footer from "@/components/Footer";
 
 const App = () => {
   useEffect(() => {
@@ -26,7 +27,8 @@ const App = () => {
       <Services />
       <Work />
       <Team />
-      <Contact/>
+      <Contact />
+      <Footer />
     </main>
   );
 };

@@ -1,5 +1,6 @@
 import { content } from "@/constant/data";
 import { useState } from "react";
+import toast from "react-hot-toast";
 
 const Contact = () => {
   const [user, setUser] = useState({
@@ -67,6 +68,8 @@ const Contact = () => {
         body: formData,
       },
     );
+
+    toast.success("We`ve received your Message!");
   };
 
   return (
